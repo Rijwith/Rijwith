@@ -67,7 +67,7 @@ tech.nextElementSibling.setAttribute('aria-hidden','true')
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(e.isIntersecting){e.target.classList.add('arrived');reveal.unobserve(e.target)}
 }),{threshold:.06})
-document.querySelectorAll('article,.info,#contact,.skill,.step,.heading,.role').forEach(el=>{
+document.querySelectorAll('article,#rinku-chess,.info,#contact,.skill,.step,.heading,.role').forEach(el=>{
  if(!media.matches&&!el.matches('.role'))el.classList.add('enter')
  reveal.observe(el)
 })

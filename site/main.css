@@ -50,3 +50,8 @@ article>:not(.preview){margin-left:8px;margin-right:8px}.preview{transition:tran
 @media(max-width:650px){header{flex-wrap:wrap;padding:16px 0;gap:14px}nav{order:3;width:100%;justify-content:space-between;gap:6px}nav a:last-child{display:block}.hero{padding-top:26px}}
 .paused .journey:before{transform:none}.paused #progress{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.journey:before{transform:none}#progress{display:none}}
+#rinku-chess{display:grid;grid-template-columns:54% 1fr;align-items:center;border-radius:24px;overflow:hidden;border:1px solid #85f2ce44;margin-bottom:24px;background:radial-gradient(ellipse at 15% 35%,#225846,#102426 52%,#10111f 90%);scroll-margin-top:24px}
+.gameview{display:block;padding:6%;overflow:hidden}.gameview img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 14px 34px #0006;transition:transform .45s}
+.gametext{padding:30px 8% 30px 2%}.gametext h3{font-size:clamp(34px,4vw,60px);line-height:1.15;margin:16px 0}.gametext .eyebrow{color:#8bf5d3}.gametext p{margin:12px 0;color:#c6ccdc}.gametext .links{align-items:center;flex-wrap:wrap;padding:12px 0 0}.gametext .playnow:first-child{background:#97f6d6;color:#0d2320;border-radius:32px;padding:12px 20px;font-weight:800}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) .gameview:hover img{transform:scale(1.05)}}
+@media(max-width:900px){#rinku-chess{grid-template-columns:100%}.gametext{padding:0 6% 28px}.gametext .links{font-size:14px;gap:16px}}

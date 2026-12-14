@@ -5,7 +5,7 @@ const projects=[
 ]
 for(const [i,[title,tools,desc,slug,repo]] of projects.entries()){
  const live='https://rijwith-'+slug+'.onrender.com'
- document.querySelector('.cards').insertAdjacentHTML('beforeend',`<article><a class="preview" href="${live}" aria-label="Open ${title}"><img src="${i}.jpg" width="1080" height="785" alt="${title} demo"></a><div class="eyebrow">0${i+1}　 /　 ${tools}</div><h3>${title}</h3><p>${desc}</p><div class="links"><a href="${live}">Live demo ↗</a><a href="https://github.com/Rijwith/${repo}">GitHub ↗</a></div></article>`)
+ document.querySelector('.cards').insertAdjacentHTML('beforeend',`<article><a class="preview" href="${live}" aria-label="Open ${title}"><img src="${i}.jpg" width="1080" height="785" alt="${title} demo"></a><div class="eyebrow">0${i+2}　 /　 ${tools}</div><h3>${title}</h3><p>${desc}</p><div class="links"><a href="${live}">Live demo ↗</a><a href="https://github.com/Rijwith/${repo}">GitHub ↗</a></div></article>`)
 }
 document.querySelector('#copy').onclick=async function(){
  try{await navigator.clipboard.writeText('rijwith0417@gmail.com');this.textContent='Copied ✓'}
