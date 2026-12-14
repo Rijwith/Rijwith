@@ -1,5 +1,5 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Rijwith Mamidi — Software Engineer</title><meta name=description content="Explore Rijwith Mamidi’s machine learning projects, data engineering work at Trademo and research on educational reviews."><meta name=theme-color content="#080915"><link rel=icon href=mark.svg><link rel=preload href=manrope.woff2 as=font type=font/woff2 crossorigin><link rel=stylesheet href=main.css></head>
-<body id=top><a class=skip href=#work>Skip to projects</a><header><a class=logo href=#top aria-label="Rijwith Mamidi home">RM<span>.</span></a><nav><a href=#work>Projects</a><a href=#experience>Experience</a><a href=#about>About</a></nav><a class=contact href=#contact>Let's talk　↗</a></header>
+<body id=top><a class=skip href=#work>Skip to projects</a><div id=progress aria-hidden=true></div><header><a class=logo href=#top aria-label="Rijwith Mamidi home">RM<span>.</span></a><nav><a href=#work>Projects</a><a href=#skills>Skills</a><a href=#experience>Experience</a><a href=#about>About</a></nav><a class=contact href=#contact>Let's talk　↗</a></header>
 <main><section class=hero><div><div class=eyebrow><i></i> Open to work　 /　 India</div>
 <h1>Rijwith<br><em>Mamidi.</em></h1>
 <p>Software engineer building <strong>data pipelines</strong> and <strong>machine learning apps</strong> that people can use.</p>
@@ -7,9 +7,25 @@
 <div class=art><canvas width=1050 height=950 aria-label="Animated ribbon sculpture. Drag to turn."></canvas><button id=spin aria-label="Pause motion">Ⅱ　Pause</button></div></section>
 <div class="tech" aria-label="Technologies"><div>Python　 ✳　 React　 ✳　 PostgreSQL　 ✳　 PyTorch　 ✳　 JavaScript　 ✳　 Airflow　 ✳　 Flask　 ✳　 </div></div><section id=work><div class=heading><h2>Selected projects<span>.</span></h2><div class=eyebrow>01 — 03　 /　 Live demos</div></div>
 <div class=cards></div></section>
-<section id=experience class=info><h2>Experience<span>.</span></h2><div><div class=eyebrow>May – Aug 2024　 /　 Gurgaon</div><h3>Software Engineer Intern · Trademo</h3><p>On the trade compliance team, I automated regulatory data collection for Ecuador with Python and Selenium. A process that took days ran in under 24 hours.</p><p>I extracted structured data from over 500 international compliance PDFs and repaired failing Apache Airflow workflows.</p><div class=tags>Python · Selenium · Airflow · Pandas</div></div></section>
+<section id=skills>
+<div class=heading><h2>Technical skills<span>.</span></h2><div class=eyebrow>Tools in practice</div></div>
+<div class=skillgrid>
+<div class=skill><div class=eyebrow>01　 /　 Data engineering</div><h3>Automating collection</h3><p>I use Python to collect data from websites and documents. At Trademo, I used Selenium to automate browser tasks and Pandas to prepare records for downstream processing.</p><ul><li>Python<li>Selenium<li>BeautifulSoup<li>Pandas<li>Airflow</ul></div>
+<div class=skill><div class=eyebrow>02　 /　 Machine learning</div><h3>Learning from text</h3><p>I work with text features, classifiers and model evaluation. For Stillroom, I tested a six-emotion model on 2,000 examples and exported its weights so predictions run in the browser.</p><ul><li>scikit-learn<li>NumPy<li>PyTorch<li>Hugging Face</ul></div>
+<div class=skill><div class=eyebrow>03　 /　 Web development</div><h3>Designing interactive tools</h3><p>I build interfaces with React and JavaScript and write REST APIs with Flask. In Dispatch, changing a single input lets someone compare delivery estimates across four traffic levels.</p><ul><li>React<li>JavaScript<li>Flask<li>HTML &amp; CSS<li>REST</ul></div>
+<div class=skill><div class=eyebrow>04　 /　 Software foundations</div><h3>Working with data</h3><p>I use SQL to query relational data and Java to practise algorithms and data structures. I work in Linux and use Git and GitHub to track code changes and document how to reproduce my projects.</p><ul><li>Java<li>PostgreSQL<li>MySQL<li>MongoDB<li>Git<li>Linux</ul></div>
+</div></section>
+<section id=experience>
+<div class=role><div class=eyebrow>Internship　 /　 May – Aug 2024</div><h2>Trademo<span>.</span></h2><h3>Software Engineer Intern</h3><p>Trade Compliance · Gurgaon, India</p>
+<div class=metrics><div><b>&lt;24h</b>Collection time</div><div><b>500+</b>PDFs processed</div></div></div>
+<div class=journey>
+<div class=step><div class=eyebrow>01　 /　 Web automation</div><h3>From days to under 24 hours</h3><p>Collecting Ecuador’s regulatory data used to take days. I wrote Python scripts that used Selenium to navigate the source pages and extract the records automatically. The full collection took less than a day.</p></div>
+<div class=step><div class=eyebrow>02　 /　 Document processing</div><h3>Turning PDFs into usable records</h3><p>Trade data for Ethiopia and the Eurasian Economic Union was spread across more than 500 multi-page compliance documents. I combined Camelot, Tabula and pdfplumber to extract tables and turn them into structured records.</p></div>
+<div class=step><div class=eyebrow>03　 /　 Production debugging</div><h3>Getting scheduled jobs running again</h3><p>I investigated recurring failures in existing Apache Airflow workflows. I traced the failures to their causes, fixed the affected tasks and restored the scheduled production runs.</p></div>
+<div class=step><div class=eyebrow>04　 /　 Data processing</div><h3>Making ingestion more consistent</h3><p>I used Python and Pandas to automate transformations between extraction and loading. This helped downstream jobs receive more consistent records with less delay.</p></div>
+</div></section>
 <section id=about class=info><h2>About me<span>.</span></h2><div><h3>From raw data to working software</h3><p>I studied computer science at Sitare University with SRMU, Lucknow, on a full merit scholarship. I enjoy the work between a messy dataset and a useful interface, from cleaning documents to making predictions easy to compare.</p><div class=eyebrow>Independent research</div><h3>What can a review leave unsaid?</h3><p>A student writes “too fast to follow” without naming the teaching pace. My work with EduRABSA explores how reliably we can identify what students mean when the subject is implicit.</p>
-<div class=tags>Python · Java · SQL · React · Flask · PyTorch · PostgreSQL</div></div></section>
+<a href="#skills">Explore my technical skills ↑</a></div></section>
 <section id=contact><div class=eyebrow>Get in touch</div><h2>Let's talk<span>.</span></h2><a class=mail href="mailto:rijwith0417@gmail.com">rijwith0417@gmail.com ↗</a><button id=copy>Copy email</button></section></main>
 <footer><b>© 2026 Rijwith Mamidi</b><a href="https://github.com/Rijwith">GitHub ↗</a><a href="https://www.linkedin.com/in/rijwith-mamidi/">LinkedIn ↗</a><a href=#top>Back to top ↑</a></footer>
 <script src=projects.js></script><script src=knot.js></script></body></html>

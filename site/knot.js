@@ -67,8 +67,8 @@ tech.nextElementSibling.setAttribute('aria-hidden','true')
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(e.isIntersecting){e.target.classList.add('arrived');reveal.unobserve(e.target)}
 }),{threshold:.06})
-document.querySelectorAll('article,.info,#contact').forEach(el=>{
- if(!media.matches)el.classList.add('enter')
+document.querySelectorAll('article,.info,#contact,.skill,.step,.heading,.role').forEach(el=>{
+ if(!media.matches&&!el.matches('.role'))el.classList.add('enter')
  reveal.observe(el)
 })
 document.querySelectorAll('article').forEach(card=>{
@@ -80,3 +80,20 @@ document.querySelectorAll('article').forEach(card=>{
  }
  card.onpointerleave=()=>card.querySelector('.preview').style.transform=''
 })
+
+// Match the timeline to the reader's position, including reverse scrolling.
+const journey=document.querySelector('.journey'),steps=[...journey.children]
+let queued=false
+function scrollState(){
+ queued=false
+ const bounds=journey.getBoundingClientRect(),cursor=innerHeight*.62
+ const clamp=v=>Math.min(1,Math.max(0,v))
+ document.documentElement.style.setProperty('--read',clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))
+ journey.style.setProperty('--linefill',clamp((cursor-bounds.top)/bounds.height))
+ steps.forEach(el=>el.classList.toggle('lit',el.getBoundingClientRect().top<=cursor))
+}
+function onRead(){if(!queued){queued=true;requestAnimationFrame(scrollState)}}
+addEventListener('scroll',onRead,{passive:true})
+addEventListener('resize',onRead)
+document.fonts.ready.then(onRead)
+onRead()
