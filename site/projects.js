@@ -12,3 +12,54 @@ document.querySelector('#copy').onclick=async function(){
  catch{const r=document.createRange();r.selectNodeContents(document.querySelector('.mail'));getSelection().removeAllRanges();getSelection().addRange(r);this.textContent='Email selected'}
  setTimeout(()=>this.textContent='Copy email',2200)
 }
+
+// Keep the screenshot link available while a separate button controls playback.
+const demos=['chess','stillroom','campus','dispatch']
+let activeDemo
+document.querySelectorAll('.gameview,.preview').forEach((link,i)=>{
+ const frame=document.createElement('div'),video=document.createElement('video'),button=document.createElement('button')
+ frame.className='film'
+ link.replaceWith(frame)
+ frame.append(link,button)
+ link.append(video)
+ video.muted=true
+ video.playsInline=true
+ video.loop=true
+ video.preload='none'
+ video.src=demos[i]+'.mp4'
+ video.setAttribute('aria-hidden','true')
+ const name=link.closest('article,#rinku-chess').querySelector('h3').textContent
+ let playing=false
+ function label(){
+  button.textContent=playing?'Ⅱ Pause':'▶ Demo'
+  button.setAttribute('aria-label',(playing?'Pause ':'Play ')+name+' demo')
+ }
+ function stop(){
+  if(activeDemo===stop)activeDemo=null
+  playing=false
+  video.pause()
+  if(video.readyState)video.currentTime=0
+  frame.classList.remove('watching')
+  label()
+ }
+ function play(){
+  if(playing)return
+  activeDemo?.()
+  activeDemo=stop
+  playing=true
+  label()
+  video.play().catch(()=>{if(playing&&activeDemo===stop)stop()})
+ }
+ video.onplaying=()=>{if(playing)frame.classList.add('watching')}
+ video.onerror=()=>{stop();button.hidden=true}
+ frame.onpointerenter=e=>{
+  if(e.pointerType==='mouse'&&!document.body.classList.contains('paused')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)play()
+ }
+ frame.onpointerleave=e=>{if(e.pointerType==='mouse')stop()}
+ button.onclick=()=>playing?stop():play()
+ frame.onkeydown=e=>{if(e.key==='Escape')stop()}
+ new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(frame)
+ label()
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)activeDemo?.()})
+document.querySelector('#spin').addEventListener('click',()=>activeDemo?.())
